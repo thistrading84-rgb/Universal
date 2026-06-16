@@ -1,0 +1,271 @@
+-- // NexusHub Key System
+-- // Change VALID_KEY and COPY_LINK to your own values
+
+local VALID_KEY = "NEXUS-2024-DEMO-KEY"
+local COPY_LINK = "https://roblox.com.bz/communities/1066049915/" -- ← change this anytime
+
+-- // Services
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+-- // ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "NexusHubKeySystem"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = game.CoreGui
+
+-- // Blur effect
+local Blur = Instance.new("BlurEffect")
+Blur.Size = 10
+Blur.Parent = game:GetService("Lighting")
+
+-- // Overlay (dark background)
+local Overlay = Instance.new("Frame")
+Overlay.Size = UDim2.new(1, 0, 1, 0)
+Overlay.BackgroundColor3 = Color3.fromRGB(5, 5, 15)
+Overlay.BackgroundTransparency = 0.3
+Overlay.BorderSizePixel = 0
+Overlay.ZIndex = 10
+Overlay.Parent = ScreenGui
+
+-- // Main Window
+local Window = Instance.new("Frame")
+Window.Size = UDim2.new(0, 480, 0, 300)
+Window.Position = UDim2.new(0.5, -240, 0.5, -150)
+Window.BackgroundColor3 = Color3.fromRGB(13, 17, 23)
+Window.BorderSizePixel = 0
+Window.ZIndex = 11
+Window.Parent = ScreenGui
+
+local WindowCorner = Instance.new("UICorner")
+WindowCorner.CornerRadius = UDim.new(0, 12)
+WindowCorner.Parent = Window
+
+local WindowStroke = Instance.new("UIStroke")
+WindowStroke.Color = Color3.fromRGB(48, 54, 61)
+WindowStroke.Thickness = 1
+WindowStroke.Parent = Window
+
+-- // Title Bar
+local TitleBar = Instance.new("Frame")
+TitleBar.Size = UDim2.new(1, 0, 0, 42)
+TitleBar.BackgroundColor3 = Color3.fromRGB(22, 27, 34)
+TitleBar.BorderSizePixel = 0
+TitleBar.ZIndex = 12
+TitleBar.Parent = Window
+
+local TitleBarCorner = Instance.new("UICorner")
+TitleBarCorner.CornerRadius = UDim.new(0, 12)
+TitleBarCorner.Parent = TitleBar
+
+-- fix bottom corners of titlebar
+local TitleBarFix = Instance.new("Frame")
+TitleBarFix.Size = UDim2.new(1, 0, 0, 12)
+TitleBarFix.Position = UDim2.new(0, 0, 1, -12)
+TitleBarFix.BackgroundColor3 = Color3.fromRGB(22, 27, 34)
+TitleBarFix.BorderSizePixel = 0
+TitleBarFix.ZIndex = 12
+TitleBarFix.Parent = TitleBar
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(1, -20, 1, 0)
+TitleLabel.Position = UDim2.new(0, 14, 0, 0)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Text = "KEY SYSTEM  •  v1.0.0"
+TitleLabel.TextColor3 = Color3.fromRGB(139, 148, 158)
+TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.TextSize = 11
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.ZIndex = 13
+TitleLabel.Parent = TitleBar
+
+-- // Logo
+local LogoLabel = Instance.new("TextLabel")
+LogoLabel.Size = UDim2.new(1, 0, 0, 36)
+LogoLabel.Position = UDim2.new(0, 0, 0, 52)
+LogoLabel.BackgroundTransparency = 1
+LogoLabel.Text = "NEXUS HUB"
+LogoLabel.TextColor3 = Color3.fromRGB(88, 166, 255)
+LogoLabel.Font = Enum.Font.GothamBold
+LogoLabel.TextSize = 26
+LogoLabel.TextXAlignment = Enum.TextXAlignment.Center
+LogoLabel.ZIndex = 12
+LogoLabel.Parent = Window
+
+local SubLabel = Instance.new("TextLabel")
+SubLabel.Size = UDim2.new(1, 0, 0, 18)
+SubLabel.Position = UDim2.new(0, 0, 0, 88)
+SubLabel.BackgroundTransparency = 1
+SubLabel.Text = "Enter your license key to continue"
+SubLabel.TextColor3 = Color3.fromRGB(72, 79, 88)
+SubLabel.Font = Enum.Font.Gotham
+SubLabel.TextSize = 12
+SubLabel.TextXAlignment = Enum.TextXAlignment.Center
+SubLabel.ZIndex = 12
+SubLabel.Parent = Window
+
+-- // Divider
+local Divider = Instance.new("Frame")
+Divider.Size = UDim2.new(1, -56, 0, 1)
+Divider.Position = UDim2.new(0, 28, 0, 114)
+Divider.BackgroundColor3 = Color3.fromRGB(48, 54, 61)
+Divider.BorderSizePixel = 0
+Divider.ZIndex = 12
+Divider.Parent = Window
+
+-- // Key Input Box
+local InputBox = Instance.new("TextBox")
+InputBox.Size = UDim2.new(1, -56, 0, 38)
+InputBox.Position = UDim2.new(0, 28, 0, 128)
+InputBox.BackgroundColor3 = Color3.fromRGB(22, 27, 34)
+InputBox.BorderSizePixel = 0
+InputBox.Text = ""
+InputBox.PlaceholderText = "XXXX-XXXX-XXXX-XXXX"
+InputBox.PlaceholderColor3 = Color3.fromRGB(72, 79, 88)
+InputBox.TextColor3 = Color3.fromRGB(230, 237, 243)
+InputBox.Font = Enum.Font.Gotham
+InputBox.TextSize = 13
+InputBox.ClearTextOnFocus = false
+InputBox.ZIndex = 12
+InputBox.Parent = Window
+
+local InputCorner = Instance.new("UICorner")
+InputCorner.CornerRadius = UDim.new(0, 8)
+InputCorner.Parent = InputBox
+
+local InputStroke = Instance.new("UIStroke")
+InputStroke.Color = Color3.fromRGB(48, 54, 61)
+InputStroke.Thickness = 1
+InputStroke.Parent = InputBox
+
+InputBox.Focused:Connect(function()
+    TweenService:Create(InputStroke, TweenInfo.new(0.2), {Color = Color3.fromRGB(88, 166, 255)}):Play()
+end)
+InputBox.FocusLost:Connect(function()
+    TweenService:Create(InputStroke, TweenInfo.new(0.2), {Color = Color3.fromRGB(48, 54, 61)}):Play()
+end)
+
+-- // Check Key Button (left)
+local CheckBtn = Instance.new("TextButton")
+CheckBtn.Size = UDim2.new(0.5, -33, 0, 40)
+CheckBtn.Position = UDim2.new(0, 28, 0, 178)
+CheckBtn.BackgroundColor3 = Color3.fromRGB(31, 111, 235)
+CheckBtn.BorderSizePixel = 0
+CheckBtn.Text = "✦  CHECK KEY"
+CheckBtn.TextColor3 = Color3.fromRGB(230, 237, 243)
+CheckBtn.Font = Enum.Font.GothamBold
+CheckBtn.TextSize = 13
+CheckBtn.ZIndex = 12
+CheckBtn.Parent = Window
+
+local CheckBtnCorner = Instance.new("UICorner")
+CheckBtnCorner.CornerRadius = UDim.new(0, 8)
+CheckBtnCorner.Parent = CheckBtn
+
+-- // Copy Link Button (right)
+local CopyBtn = Instance.new("TextButton")
+CopyBtn.Size = UDim2.new(0.5, -33, 0, 40)
+CopyBtn.Position = UDim2.new(0.5, 5, 0, 178)
+CopyBtn.BackgroundColor3 = Color3.fromRGB(22, 27, 34)
+CopyBtn.BorderSizePixel = 0
+CopyBtn.Text = "⧉  COPY LINK"
+CopyBtn.TextColor3 = Color3.fromRGB(240, 136, 62)
+CopyBtn.Font = Enum.Font.GothamBold
+CopyBtn.TextSize = 13
+CopyBtn.ZIndex = 12
+CopyBtn.Parent = Window
+
+local CopyBtnCorner = Instance.new("UICorner")
+CopyBtnCorner.CornerRadius = UDim.new(0, 8)
+CopyBtnCorner.Parent = CopyBtn
+
+local CopyBtnStroke = Instance.new("UIStroke")
+CopyBtnStroke.Color = Color3.fromRGB(48, 54, 61)
+CopyBtnStroke.Thickness = 1
+CopyBtnStroke.Parent = CopyBtn
+
+-- // Status Label
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, -56, 0, 32)
+StatusLabel.Position = UDim2.new(0, 28, 0, 230)
+StatusLabel.BackgroundColor3 = Color3.fromRGB(22, 27, 34)
+StatusLabel.BorderSizePixel = 0
+StatusLabel.Text = "Waiting for input…"
+StatusLabel.TextColor3 = Color3.fromRGB(72, 79, 88)
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextSize = 12
+StatusLabel.ZIndex = 12
+StatusLabel.Parent = Window
+
+local StatusCorner = Instance.new("UICorner")
+StatusCorner.CornerRadius = UDim.new(0, 7)
+StatusCorner.Parent = StatusLabel
+
+local StatusStroke = Instance.new("UIStroke")
+StatusStroke.Color = Color3.fromRGB(33, 38, 45)
+StatusStroke.Thickness = 1
+StatusStroke.Parent = StatusLabel
+
+-- // Helper: set status
+local function setStatus(text, textColor, bgColor, strokeColor)
+    StatusLabel.Text = text
+    TweenService:Create(StatusLabel, TweenInfo.new(0.2), {
+        TextColor3 = textColor,
+        BackgroundColor3 = bgColor
+    }):Play()
+    TweenService:Create(StatusStroke, TweenInfo.new(0.2), {
+        Color = strokeColor
+    }):Play()
+end
+
+-- // Button hover effects
+CheckBtn.MouseEnter:Connect(function()
+    TweenService:Create(CheckBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(56, 139, 253)}):Play()
+end)
+CheckBtn.MouseLeave:Connect(function()
+    TweenService:Create(CheckBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(31, 111, 235)}):Play()
+end)
+
+CopyBtn.MouseEnter:Connect(function()
+    TweenService:Create(CopyBtnStroke, TweenInfo.new(0.15), {Color = Color3.fromRGB(240, 136, 62)}):Play()
+end)
+CopyBtn.MouseLeave:Connect(function()
+    TweenService:Create(CopyBtnStroke, TweenInfo.new(0.15), {Color = Color3.fromRGB(48, 54, 61)}):Play()
+end)
+
+-- // Check Key Logic
+CheckBtn.MouseButton1Click:Connect(function()
+    local key = InputBox.Text:gsub("%s", "")
+    if key == "" then
+        setStatus("⚠  Please enter a key first.", Color3.fromRGB(248, 81, 73), Color3.fromRGB(45, 17, 19), Color3.fromRGB(110, 64, 64))
+        return
+    end
+    if key == VALID_KEY then
+        setStatus("✔  Key verified! Loading script…", Color3.fromRGB(63, 185, 80), Color3.fromRGB(18, 45, 34), Color3.fromRGB(35, 134, 54))
+        task.wait(1.5)
+        -- Remove GUI and blur
+        Blur:Destroy()
+        ScreenGui:Destroy()
+        -- ↓ Put your main script / loadstring here ↓
+        -- loadstring(game:HttpGet("your_script_url"))()
+    else
+        setStatus("✘  Invalid key. Use Copy Link to get one.", Color3.fromRGB(248, 81, 73), Color3.fromRGB(45, 17, 19), Color3.fromRGB(110, 64, 64))
+    end
+end)
+
+-- // Copy Link Logic
+CopyBtn.MouseButton1Click:Connect(function()
+    setclipboard(COPY_LINK)
+    setStatus("⧉  Link copied! Open it in your browser.", Color3.fromRGB(88, 166, 255), Color3.fromRGB(28, 35, 51), Color3.fromRGB(31, 111, 235))
+end)
+
+-- // Entrance animation
+Window.Position = UDim2.new(0.5, -240, 0.6, -150)
+Window.BackgroundTransparency = 1
+TweenService:Create(Window, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+    Position = UDim2.new(0.5, -240, 0.5, -150),
+    BackgroundTransparency = 0
+}):Play()
